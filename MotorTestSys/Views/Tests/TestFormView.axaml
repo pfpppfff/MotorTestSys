@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Tests"
+             x:Class="MotorTestSys.Views.Tests.TestFormView"
+             x:DataType="vm:TestFormViewModel">
+    <Border Background="White" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="12">
+            <TextBlock Text="{Binding Title}" Classes="section"/>
+            <TextBlock Text="该试验表单预留采集、换算和报表接口，可按设备协议继续扩展。" Foreground="#64748b"/>
+            <DataGrid AutoGenerateColumns="False" Height="260">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="采集点"/>
+                    <DataGridTextColumn Header="测定数据"/>
+                    <DataGridTextColumn Header="换算数据"/>
+                    <DataGridTextColumn Header="备注"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Main"
+             x:Class="MotorTestSys.Views.Main.PlaceholderPageView"
+             x:DataType="vm:PlaceholderPageViewModel">
+    <Border Background="White" CornerRadius="6" Padding="24">
+        <StackPanel Spacing="8">
+            <TextBlock Text="{Binding Title}" Classes="section"/>
+            <TextBlock Text="{Binding Description}" Foreground="#64748b"/>
+        </StackPanel>
+    </Border>
+</UserControl>

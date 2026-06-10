@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Login"
+             x:Class="MotorTestSys.Views.Login.LoginView"
+             x:DataType="vm:LoginViewModel">
+    <Grid Background="#0f172a">
+        <Border Width="420"
+                Padding="34"
+                CornerRadius="8"
+                Background="#ffffff"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <StackPanel Spacing="18">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="电机测试数据管理系统"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="#111827"/>
+                    <TextBlock Text="Motor Test Data Management"
+                               Foreground="#64748b"/>
+                </StackPanel>
+
+                <TextBox PlaceholderText="用户名" Text="{Binding Username}"/>
+                <TextBox PlaceholderText="密码" PasswordChar="●" Text="{Binding Password}"/>
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#dc2626"/>
+                <Button Classes="primary"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Content="登录"
+                        Command="{Binding LoginCommand}"/>
+                <TextBlock Text="默认账号：admin / admin 或 123456"
+                           Foreground="#94a3b8"
+                           FontSize="12"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,245 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MotorTestSys.App"
+             xmlns:local="using:MotorTestSys"
+             xmlns:services="using:MotorTestSys.Services"
+             xmlns:semi="https://irihi.tech/semi"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <services:SidebarWidthConverter x:Key="SidebarWidthConverter"/>
+        <services:NavChevronConverter x:Key="NavChevronConverter"/>
+        <services:OnlineBrushConverter x:Key="OnlineBrushConverter"/>
+        <services:SelectedNavBackgroundConverter x:Key="SelectedNavBackgroundConverter"/>
+        <services:SelectedNavForegroundConverter x:Key="SelectedNavForegroundConverter"/>
+        <services:SelectedNavIndicatorOpacityConverter x:Key="SelectedNavIndicatorOpacityConverter"/>
+        <services:SelectedTabForegroundConverter x:Key="SelectedTabForegroundConverter"/>
+        <services:SelectedTabIndicatorBrushConverter x:Key="SelectedTabIndicatorBrushConverter"/>
+        <services:InternalNavBackgroundConverter x:Key="InternalNavBackgroundConverter"/>
+        <services:InternalNavForegroundConverter x:Key="InternalNavForegroundConverter"/>
+        <services:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+        <SolidColorBrush x:Key="HeaderBrush" Color="#111827"/>
+        <SolidColorBrush x:Key="SidebarBrush" Color="#182233"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#2563eb"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#dc2626"/>
+        <SolidColorBrush x:Key="WorkspaceBrush" Color="#eef2f7"/>
+    </Application.Resources>
+  
+    <Application.Styles>
+        <semi:SemiTheme Locale="zh-CN" />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+        <StyleInclude Source="avares://Semi.Avalonia.DataGrid/Index.axaml"/>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#3b82f6"/>
+            <Setter Property="BorderBrush" Value="#3b82f6"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#1d4ed8"/>
+            <Setter Property="BorderBrush" Value="#1d4ed8"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.OutlinePrimary">
+            <Setter Property="BorderThickness" Value="1"/>
+           <Setter Property="BorderBrush" Value="#3b82f6"/>
+            <Setter Property="Foreground" Value="blue"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+
+
+        <Style Selector="Button.OutlinePrimary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BorderThickness" Value="1" />
+          <!--  <Setter Property="Background" Value="#3b82f6"/>-->
+            <Setter Property="BorderBrush" Value="#3b82f6"/>
+        </Style>
+
+        <Style Selector="Button.OutlinePrimary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BorderThickness" Value="1" />
+           <!--  <Setter Property="Background" Value="#1d4ed8"/>-->
+             <Setter Property="BorderBrush" Value="#1d4ed8"/>
+        </Style>
+
+        <Style Selector="Button.danger">
+            <Setter Property="Background" Value="{StaticResource DangerBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+
+        <Style Selector="Button.header-toggle">
+            <Setter Property="Background" Value="#1f2937"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3b82f6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.header-toggle:pointerover">
+            <Setter Property="Background" Value="#2563eb"/>
+            <Setter Property="BorderBrush" Value="#60a5fa"/>
+        </Style>
+
+        <Style Selector="Button.nav-group">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#e5e7eb"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.nav-group:pointerover">
+            <Setter Property="Background" Value="#22314a"/>
+        </Style>
+        <Style Selector="Button.nav-group:pressed">
+            <Setter Property="Background" Value="#1a2740"/>
+        </Style>
+        <Style Selector="Button.nav-item">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#cbd5e1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.nav-item:pointerover">
+            <Setter Property="Background" Value="#1e2d44"/>
+            <Setter Property="Foreground" Value="#ffffff"/>
+        </Style>
+        <Style Selector="Button.nav-item:pressed">
+            <Setter Property="Background" Value="#152237"/>
+        </Style>
+        <Style Selector="Button.nav-item.selected">
+            <Setter Property="Background" Value="#22314a"/>
+            <Setter Property="Foreground" Value="#ffffff"/>
+        </Style>
+        <Style Selector="Button.nav-item Border.nav-indicator">
+            <Setter Property="Opacity" Value="0"/>
+        </Style>
+        <Style Selector="Button.nav-item.selected Border.nav-indicator">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="TabControl.modern">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <Style Selector="TabControl.modern TabItem">
+            <Setter Property="Padding" Value="16,8,8,8"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="#f8fafc"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="#dbe3ef"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+        <Style Selector="TabControl.modern TabItem:selected">
+            <Setter Property="Foreground" Value="#0078ff"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#0078ff"/>
+            <Setter Property="BorderThickness" Value="0,0,0,2"/>
+        </Style>
+        <Style Selector="Button.tab-close">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748b"/>
+            <Setter Property="CornerRadius" Value="2"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Regular"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.tab-close:pointerover">
+            <Setter Property="Background" Value="#fee2e2"/>
+            <Setter Property="Foreground" Value="#dc2626"/>
+        </Style>
+        <Style Selector="Button.tab-shell">
+            <Setter Property="Background" Value="#edf2f7"/>
+            <Setter Property="BorderBrush" Value="#d7dee8"/>
+            <Setter Property="BorderThickness" Value="1,1,1,0"/>
+            <Setter Property="CornerRadius" Value="2,2,0,0"/>
+            <Setter Property="Padding" Value="12,0,8,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.tab-shell:pointerover">
+            <Setter Property="Background" Value="#f8fafc"/>
+        </Style>
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#111827"/>
+        </Style>
+        <Style Selector="UserControl.nameplate TextBlock.field-label">
+            <Setter Property="Foreground" Value="#1f2937"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+        <Style Selector="UserControl.nameplate TextBox">
+            <Setter Property="Foreground" Value="#111827"/>
+        </Style>
+        <Style Selector="UserControl.nameplate NumericUpDown">
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="MinWidth" Value="150"/>
+        </Style>
+        <Style Selector="UserControl.nameplate NumericUpDown /template/ ButtonSpinner">
+            <Setter Property="MinWidth" Value="42"/>
+        </Style>
+        <Style Selector="UserControl.nameplate NumericUpDown /template/ RepeatButton">
+            <Setter Property="MinWidth" Value="42"/>
+            <Setter Property="MinHeight" Value="16"/>
+        </Style>
+        <Style Selector="UserControl.nameplate ComboBox">
+            <Setter Property="Foreground" Value="#111827"/>
+        </Style>
+        <Style Selector="UserControl.nameplate DatePicker">
+            <Setter Property="Foreground" Value="#111827"/>
+        </Style>
+
+
+    </Application.Styles>
+</Application>

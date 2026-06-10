@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="MotorTestSys/App.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Data/DataManagementView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Login/LoginView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Main/MainShellView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Main/PlaceholderPageView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/MainWindow.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Parameters/NameplateView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Settings/SystemSettingsView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Settings/UserManagementView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Tests/PerformanceTestView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Tests/TestContainerView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Tests/TestFormView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+        <entry key="MotorTestSys/Views/Tests/TestInfoView.axaml" value="MotorTestSys/MotorTestSys.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

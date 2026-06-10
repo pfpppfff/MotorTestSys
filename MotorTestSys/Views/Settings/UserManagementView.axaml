@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Settings"
+             x:Class="MotorTestSys.Views.Settings.UserManagementView"
+             x:DataType="vm:UserManagementViewModel">
+    <Border Background="White" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="用户管理" Classes="section"/>
+                <Button Grid.Column="1" Classes="primary" Content="新增用户"/>
+            </Grid>
+            <DataGrid AutoGenerateColumns="False" Height="360">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="用户名"/>
+                    <DataGridTextColumn Header="角色"/>
+                    <DataGridTextColumn Header="权限"/>
+                    <DataGridTextColumn Header="最近登录"/>
+                    <DataGridTextColumn Header="状态"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Border>
+</UserControl>

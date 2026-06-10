@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Data"
+             x:Class="MotorTestSys.Views.Data.DataManagementView"
+             x:DataType="vm:DataManagementViewModel">
+    <Border Background="White" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="14">
+            <TextBlock Text="历史测试记录" Classes="section"/>
+            <TextBox PlaceholderText="输入型号、批次或测试人员查询"/>
+            <DataGrid AutoGenerateColumns="False" Height="360">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="编号"/>
+                    <DataGridTextColumn Header="型号"/>
+                    <DataGridTextColumn Header="测试类型"/>
+                    <DataGridTextColumn Header="测试时间"/>
+                    <DataGridTextColumn Header="操作员"/>
+                    <DataGridTextColumn Header="状态"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Border>
+</UserControl>

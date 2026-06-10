@@ -1,0 +1,290 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Tests"
+             x:Class="MotorTestSys.Views.Tests.GeneralTestView"
+             x:DataType="vm:GeneralTestViewModel">
+    <Grid ColumnDefinitions="*,260" ColumnSpacing="14" Background="#f8fafc">
+        <ScrollViewer>
+            <StackPanel Spacing="12">
+                <Border Background="White" BorderBrush="#cbdff5" BorderThickness="1" CornerRadius="6">
+                    <StackPanel>
+                        <Border Background="#1f6f5b" CornerRadius="6,6,0,0" Padding="12,8">
+                            <TextBlock Text="冷态直流电阻" Foreground="White" FontWeight="SemiBold"/>
+                        </Border>
+                        <StackPanel Margin="12" Spacing="12">
+                            <UniformGrid Columns="10">
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="平均电阻(Ω)" Foreground="#14532d"/>
+                                        <TextBlock Text="{Binding AverageResistance, StringFormat='{}{0:F5}'}" FontSize="18" FontWeight="SemiBold" Foreground="#047857"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="不平衡度(%)" Foreground="#14532d"/>
+                                        <TextBlock Text="{Binding UnbalancePercent, StringFormat='{}{0:F4}'}" FontSize="18" FontWeight="SemiBold" Foreground="#047857"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Ruv(Ω)" Foreground="#14532d"/>
+                                        <TextBox Text="{Binding Ruv}" BorderThickness="0" Background="Transparent" Padding="0" FontSize="18" FontWeight="SemiBold" Foreground="#047857"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Rvw(Ω)" Foreground="#14532d"/>
+                                        <TextBox Text="{Binding Rvw}" BorderThickness="0" Background="Transparent" Padding="0" FontSize="18" FontWeight="SemiBold" Foreground="#047857"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Rwu(Ω)" Foreground="#14532d"/>
+                                        <TextBox Text="{Binding Rwu}" BorderThickness="0" Background="Transparent" Padding="0" FontSize="18" FontWeight="SemiBold" Foreground="#047857"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Ru(Ω)" Foreground="#14532d"/>
+                                        <TextBox Text="{Binding Ru, StringFormat='{}{0:F5}'}" BorderThickness="0" Background="Transparent" Padding="0" FontSize="18" FontWeight="SemiBold" Foreground="#047857" IsReadOnly="True"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Rv(Ω)" Foreground="#14532d"/>
+                                        <TextBox Text="{Binding Rv, StringFormat='{}{0:F5}'}" BorderThickness="0" Background="Transparent" Padding="0" FontSize="18" FontWeight="SemiBold" Foreground="#047857" IsReadOnly="True"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Rw(Ω)" Foreground="#14532d"/>
+                                        <TextBox Text="{Binding Rw, StringFormat='{}{0:F5}'}" BorderThickness="0" Background="Transparent" Padding="0" FontSize="18" FontWeight="SemiBold" Foreground="#047857" IsReadOnly="True"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="相平均(Ω)" Foreground="#14532d"/>
+                                        <TextBlock Text="{Binding PhaseAverageResistance, StringFormat='{}{0:F5}'}" FontSize="18" FontWeight="SemiBold" Foreground="#047857"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#e8f7f0" Margin="0,0,8,8" Padding="8" BorderBrush="#b7e4d0" BorderThickness="1" CornerRadius="4">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="环境温度(℃)" Foreground="#14532d"/>
+                                        <TextBox Text="{Binding AmbientTemperature}" BorderThickness="0" Background="Transparent" Padding="0" FontSize="18" FontWeight="SemiBold" Foreground="#047857"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <Grid>
+
+                            <DataGrid ItemsSource="{Binding TemperatureRows}" AutoGenerateColumns="False" Height="200" IsReadOnly="True" Padding="0,0,10,0" GridLinesVisibility="Horizontal"
+                               BorderThickness="0,0,0,1" SelectedItem="{Binding SelectedTemperatureRow}">
+                               <DataGrid.Styles>
+                                  <Style Selector="DataGridColumnHeader">
+                                        <Setter Property="BorderThickness" Value="1,0,0,2"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate>
+                                                    <Border Background="#F5F5F5"
+                                                            BorderBrush="#CCCCCC"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            Padding="0,2">
+                    
+                                                        <TextBlock Text="{TemplateBinding Content}"
+                                                                   FontWeight="Bold"
+                                                                    FontFamily="Microsoft YaHei"
+                                                                    Foreground="Black"
+                                                                
+                                                                   FontSize="14"
+                                                                   TextAlignment="Center"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                          
+                                    <Style Selector="DataGridColumnHeader:nth-child(1)">
+                                        <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                    </Style>
+
+                                   <!--  单元格文本居中 -->
+                                    <Style Selector="DataGridCell TextBlock">
+                                        <Setter Property="TextAlignment" Value="Center"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Padding" Value="0,2"/>
+                                    </Style>
+                                </DataGrid.Styles>
+                            
+                               <DataGrid.Columns>
+                                    <DataGridTextColumn Header="序号" Binding="{Binding Index}" Width="60"  />
+
+                                    <DataGridTextColumn Header="测试日期" Binding="{Binding TestTime}" Width="100"/>
+                                    <DataGridTextColumn Header="绕组温度(℃)" Binding="{Binding WindingTemperature}" Width="*"/>
+                                    <DataGridTextColumn Header="环境温度(℃)" Binding="{Binding AmbientTemperature}" Width="*"/>
+                                    <DataGridTextColumn Header="Ruv(Ω)" Binding="{Binding Ruv}" Width="*"/>
+                                    <DataGridTextColumn Header="Rvw(Ω)" Binding="{Binding Rvw}" Width="*"/>
+                                    <DataGridTextColumn Header="Rwu(Ω)" Binding="{Binding Rwu}" Width="*"/>
+                                <!--    <DataGridTextColumn Header="接法" Binding="{Binding Connection}" Width="70"/>-->
+                                    <DataGridTextColumn Header="Ru(Ω)" Binding="{Binding Ru}" Width="*"/>
+                                    <DataGridTextColumn Header="Rv(Ω)" Binding="{Binding Rv}" Width="*"/>
+                                    <DataGridTextColumn Header="Rw(Ω)" Binding="{Binding Rw}" Width="*"/>
+                                   <!-- 端平均-->
+                                    <DataGridTextColumn Header="R1(Ω)" Binding="{Binding Average}" Width="*"/>
+                                  <!--  相平均-->
+                                    <DataGridTextColumn Header="R1p(Ω)" Binding="{Binding PhaseAverage}" Width="*"/>
+                                    <!--参考-->
+                                    <DataGridTextColumn Header="R1p(Ω)" Binding="{Binding ReferencePhaseAverage}" Width="*"/>
+                                    <DataGridTextColumn Header="不平衡(%)" Binding="{Binding UnbalancePercent}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                             <!--   <Border Width="1"
+                                        Height="32"
+                                        Background="#CCCCCC"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Top"
+                                        Margin="0,0,1,0"
+                                        IsHitTestVisible="False"/>-->
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="保存" Classes="OutlinePrimary"  />
+                                <Button Content="导入数据"  Classes="OutlinePrimary" />
+                                <Button Content="重新计算" Classes="OutlinePrimary" Command="{Binding RecalculateCommand}" />
+                                <Button Content="数据采集" Classes="OutlinePrimary" Command="{Binding CollectCommand}" />
+                                <Button Content="采集Ruv" Classes="OutlinePrimary" Command="{Binding CollectRuvCommand}" />
+                                <Button Content="采集Rvw" Classes="OutlinePrimary" Command="{Binding CollectRvwCommand}" />
+                                <Button Content="采集Rwu" Classes="OutlinePrimary" Command="{Binding CollectRwuCommand}" />
+                                <Button Content="删除记录" Classes="OutlinePrimary" Command="{Binding DeleteTemperatureRecordCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" BorderBrush="#cbdff5" BorderThickness="1" CornerRadius="6">
+                    <StackPanel>
+                        <Border Background="#476b55" CornerRadius="6,6,0,0" Padding="12,8">
+                            <TextBlock Text="绝缘电阻" Foreground="White" FontWeight="SemiBold"/>
+                        </Border>
+                        <StackPanel Margin="12" Spacing="12">
+                            <DataGrid ItemsSource="{Binding InsulationRows}" AutoGenerateColumns="False" MinHeight="110" IsReadOnly="True">
+                                   <DataGrid.Styles>
+                                  <Style Selector="DataGridColumnHeader">
+                                        <Setter Property="BorderThickness" Value="1,0,0,2"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate>
+                                                    <Border Background="#F5F5F5"
+                                                            BorderBrush="#CCCCCC"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            Padding="0,2">
+                    
+                                                        <TextBlock Text="{TemplateBinding Content}"
+                                                                   FontWeight="Bold"
+                                                                    FontFamily="Microsoft YaHei"
+                                                                    Foreground="Black"
+                                                                
+                                                                   FontSize="14"
+                                                                   TextAlignment="Center"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                          
+                                    <Style Selector="DataGridColumnHeader:nth-child(1)">
+                                        <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                    </Style>
+
+                                   <!--  单元格文本居中 -->
+                                    <Style Selector="DataGridCell TextBlock">
+                                        <Setter Property="TextAlignment" Value="Center"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Padding" Value="0,2"/>
+                                    </Style>
+                                </DataGrid.Styles>
+
+
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="冷热状态" Binding="{Binding State}" Width="120"/>
+                                    <DataGridTextColumn Header="U(V)" Binding="{Binding Voltage}" Width="100"/>
+                                    <DataGridTextColumn Header="ABC-G(MΩ)" Width="*"/>
+                                    <DataGridTextColumn Header="A-G(MΩ)" Width="*"/>
+                                    <DataGridTextColumn Header="B-G(MΩ)" Width="*"/>
+                                    <DataGridTextColumn Header="C-G(MΩ)" Width="*"/>
+                                    <DataGridTextColumn Header="A-B(MΩ)" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="保存" Classes="primary"/>
+                                <Button Content="导入数据"/>
+                                <TextBox Width="76"/>
+                                <TextBox Width="76"/>
+                                <TextBox Width="76"/>
+                                <TextBox Width="76"/>
+                                <TextBox Width="76"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" BorderBrush="#cbdff5" BorderThickness="1" CornerRadius="6">
+                    <StackPanel>
+                        <Border Background="#476b55" CornerRadius="6,6,0,0" Padding="12,8">
+                            <TextBlock Text="工频耐压" Foreground="White" FontWeight="SemiBold"/>
+                        </Border>
+                        <StackPanel Margin="12" Spacing="12">
+                            <DataGrid ItemsSource="{Binding VoltageRows}" AutoGenerateColumns="False" MinHeight="110" IsReadOnly="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="冷热状态" Binding="{Binding State}" Width="120"/>
+                                    <DataGridTextColumn Header="耐压值(V)" Binding="{Binding Voltage}" Width="100"/>
+                                    <DataGridTextColumn Header="ABC-G(mA)" Width="*"/>
+                                    <DataGridTextColumn Header="A-G(mA)" Width="*"/>
+                                    <DataGridTextColumn Header="B-G(mA)" Width="*"/>
+                                    <DataGridTextColumn Header="C-G(mA)" Width="*"/>
+                                    <DataGridTextColumn Header="A-B(mA)" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="保存" Classes="primary"/>
+                                <Button Content="导入数据"/>
+                                <TextBox Width="76"/>
+                                <TextBox Width="76"/>
+                                <TextBox Width="76"/>
+                                <TextBox Width="76"/>
+                                <TextBox Width="76"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="历时(s)" VerticalAlignment="Center"/>
+                                <TextBox Text="60.000" Width="110"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Column="1" Background="#eef4f8" BorderBrush="#dbe3ef" BorderThickness="1" CornerRadius="6" Padding="12">
+            <StackPanel Spacing="12">
+                <Border Background="#476b55" CornerRadius="4" Padding="10,8">
+                    <TextBlock Text="直接电阻" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                </Border>
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="6">
+                    <Border Background="#111827" Padding="8">
+                        <TextBlock Text="{Binding AverageResistance, StringFormat='{}{0:F5}'}" Foreground="White" FontSize="18" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border Grid.Column="1" Background="#111827" Padding="8">
+                        <TextBlock Text="{Binding AmbientTemperature, StringFormat='{}{0:F1}'}" Foreground="White" FontSize="18" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border Grid.Column="2" Background="#111827" Padding="8">
+                        <TextBlock Text="{Binding WindingTemperature, StringFormat='{}{0:F1}'}" Foreground="White" FontSize="18" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Row="1" Text="R(Ω)" HorizontalAlignment="Center" Foreground="#475569"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="环境温度(℃)" HorizontalAlignment="Center" Foreground="#475569"/>
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="绕组温度(℃)" HorizontalAlignment="Center" Foreground="#475569"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

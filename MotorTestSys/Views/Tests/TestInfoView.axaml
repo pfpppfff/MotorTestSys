@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Tests"
+             x:Class="MotorTestSys.Views.Tests.TestInfoView"
+             x:DataType="vm:TestInfoViewModel">
+    <Border Background="White" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="16">
+            <TextBlock Text="基本信息" Classes="section"/>
+            <UniformGrid Columns="4">
+                <TextBlock Text="{Binding Parameters.Model, StringFormat='型号：{0}'}" Margin="0,0,14,12"/>
+                <TextBlock Text="{Binding Parameters.Poles, StringFormat='极数：{0}'}" Margin="0,0,14,12"/>
+                <TextBlock Text="{Binding Parameters.DutyType, StringFormat='工作制：{0}'}" Margin="0,0,14,12"/>
+                <TextBlock Text="{Binding Parameters.Connection, StringFormat='连接方式：{0}'}" Margin="0,0,14,12"/>
+                <TextBlock Text="{Binding Parameters.InsulationClass, StringFormat='绝缘等级：{0}'}" Margin="0,0,14,12"/>
+                <TextBlock Text="{Binding Parameters.RatedFrequency, StringFormat='频率：{0} Hz'}" Margin="0,0,14,12"/>
+                <TextBlock Text="{Binding Parameters.RatedSpeed, StringFormat='转速：{0} rpm'}" Margin="0,0,14,12"/>
+                <TextBlock Text="{Binding Parameters.RatedPower, StringFormat='功率：{0} kW'}" Margin="0,0,14,12"/>
+                <TextBlock Text="{Binding Parameters.RatedEfficiency, StringFormat='效率：{0}%'}" Margin="0,0,14,12"/>
+            </UniformGrid>
+        </StackPanel>
+    </Border>
+</UserControl>

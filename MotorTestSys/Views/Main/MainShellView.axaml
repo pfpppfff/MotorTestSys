@@ -1,0 +1,186 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Main"
+             x:Class="MotorTestSys.Views.Main.MainShellView"
+             x:DataType="vm:MainShellViewModel">
+    <Grid RowDefinitions="56,6,*" Background="{StaticResource WorkspaceBrush}">
+        <Border Grid.Row="0" Background="{StaticResource HeaderBrush}">
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="12,0">
+                <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                    <Button Classes="header-toggle"
+                            Width="40"
+                            Height="34"
+                            Command="{Binding ToggleSidebarCommand}">
+                        <Grid Width="18" Height="14" RowDefinitions="2,*,2,*,2">
+                            <Border Grid.Row="0" Background="White" CornerRadius="1"/>
+                            <Border Grid.Row="2" Background="White" CornerRadius="1"/>
+                            <Border Grid.Row="4" Background="White" CornerRadius="1"/>
+                        </Grid>
+                    </Button>
+                    <TextBlock Text="电机性能测试系统"
+                               Foreground="White"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                    <ItemsControl ItemsSource="{Binding PlcStatuses}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="10"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StatusIndicatorViewModel">
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <Ellipse Width="9" Height="9" Fill="{Binding IsOnline, Converter={StaticResource OnlineBrushConverter}}"/>
+                                    <TextBlock Text="{Binding Name}" Foreground="#dbeafe" FontSize="12"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="连接" Foreground="#dbeafe" FontSize="13" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding CurrentTime}" Foreground="#dbeafe" VerticalAlignment="Center"/>
+                    <TextBlock Text="通知" Foreground="#dbeafe" FontSize="13" VerticalAlignment="Center"/>
+                    <Border Width="28" Height="28" CornerRadius="14" Background="#2563eb">
+                        <TextBlock Text="A" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+                    </Border>
+                    <TextBlock Text="{Binding Username}" Foreground="White" VerticalAlignment="Center"/>
+                    <Button Classes="danger" Content="退出" Command="{Binding LogoutCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="#dfe7f1"/>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*">
+            <Border Width="{Binding IsSidebarExpanded, Converter={StaticResource SidebarWidthConverter}}"
+                    ClipToBounds="True"
+                    Background="{StaticResource SidebarBrush}">
+                <ScrollViewer>
+                    <ItemsControl ItemsSource="{Binding NavigationItems}" Margin="4,14,0,14">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NavigationItemViewModel">
+                                <StackPanel Margin="0,0,0,12">
+                                    <Button Classes="nav-group"
+                                            Command="{Binding $parent[UserControl].DataContext.ToggleNavigationGroupCommand}"
+                                            CommandParameter="{Binding}"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Stretch">
+                                        <Grid ColumnDefinitions="24,*,Auto">
+                                            <Border Width="24" Height="24" CornerRadius="4" Background="#22314a" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Icon}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           Foreground="#93c5fd"
+                                                           FontSize="13"/>
+                                            </Border>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Title}"
+                                                       Foreground="#e5e7eb"
+                                                       FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"
+                                                       HorizontalAlignment="Left"
+                                                       Margin="8,0,0,0"/>
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding IsExpanded, Converter={StaticResource NavChevronConverter}}"
+                                                       Foreground="#94a3b8"
+                                                       FontSize="13"
+                                                       HorizontalAlignment="Right"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,8,0"/>
+                                        </Grid>
+                                    </Button>
+
+                                    <ItemsControl ItemsSource="{Binding Children}" IsVisible="{Binding IsExpanded}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:NavigationItemViewModel">
+                                                <Button Command="{Binding Command}"
+                                                        Classes="nav-item"
+                                                        Classes.selected="{Binding IsSelected}"
+                                                        HorizontalAlignment="Stretch"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        Padding="0"
+                                                        Margin="0,2"
+                                                        CornerRadius="4">
+                                                    <Grid ColumnDefinitions="*,4">
+                                                        <TextBlock Grid.Column="0" Text="{Binding Title}"
+                                                                   Padding="56,9,12,9"
+                                                                   FontWeight="Medium"/>
+                                                        <Border Grid.Column="1"
+                                                                Classes="nav-indicator"
+                                                                Background="#38bdf8"
+                                                                CornerRadius="3,0,0,3"/>
+                                                    </Grid>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <Grid Grid.Column="1" RowDefinitions="40,*">
+                <Border Background="#f8fafc" BorderBrush="#dbe3ef" BorderThickness="0,0,0,1">
+                    <ItemsControl ItemsSource="{Binding Tabs}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TabItemViewModel">
+                                <Grid RowDefinitions="34,3" Width="112" Margin="0,0,0,3">
+                                    <Button Command="{Binding $parent[UserControl].DataContext.SelectTabCommand}"
+                                            CommandParameter="{Binding}"
+                                            Classes="tab-shell"
+                                            Width="112"
+                                            Height="34">
+                                        <StackPanel Orientation="Horizontal"
+                                                    Spacing="7"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}"
+                                                       Foreground="{Binding IsSelected, Converter={StaticResource SelectedTabForegroundConverter}}"
+                                                       FontSize="13"
+                                                       LineHeight="18"
+                                                       FontWeight="Medium"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+                                            <Button Classes="tab-close"
+                                                    Width="14"
+                                                    Height="14"
+                                                    Command="{Binding CloseCommand}"
+                                                    CommandParameter="{Binding}">
+                                                <TextBlock Text="x"
+                                                           FontSize="13"
+                                                           LineHeight="16"
+                                                           FontWeight="Medium"
+                                                           Margin="0,-1,0,0"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </Button>
+                                    <Border Grid.Row="1"
+                                            Width="112"
+                                            Height="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{Binding IsSelected, Converter={StaticResource SelectedTabIndicatorBrushConverter}}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+                <Border Grid.Row="1" Padding="14" Background="{StaticResource WorkspaceBrush}">
+                    <ContentControl Content="{Binding ActiveTab.Content}"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

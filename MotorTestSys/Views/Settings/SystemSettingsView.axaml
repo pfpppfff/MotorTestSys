@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MotorTestSys.ViewModels.Settings"
+             x:Class="MotorTestSys.Views.Settings.SystemSettingsView"
+             x:DataType="vm:SystemSettingsViewModel">
+    <Border Background="White" CornerRadius="6" Padding="20">
+        <StackPanel Spacing="18">
+            <TextBlock Text="系统设置" Classes="section"/>
+            <UniformGrid Columns="3">
+                <StackPanel Margin="0,0,18,14" Spacing="6">
+                    <TextBlock Text="通信方式"/>
+                    <ComboBox SelectedIndex="0">
+                        <ComboBoxItem Content="TCP/IP"/>
+                        <ComboBoxItem Content="串口"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Margin="0,0,18,14" Spacing="6">
+                    <TextBlock Text="PLC 地址"/>
+                    <TextBox Text="192.168.1.10"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,18,14" Spacing="6">
+                    <TextBlock Text="端口"/>
+                    <NumericUpDown Value="502"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,18,14" Spacing="6">
+                    <TextBlock Text="采样率 ms"/>
+                    <NumericUpDown Value="500" Minimum="100" Maximum="5000"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,18,14" Spacing="6">
+                    <TextBlock Text="串口"/>
+                    <TextBox Text="COM3"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,18,14" Spacing="6">
+                    <TextBlock Text="波特率"/>
+                    <ComboBox SelectedIndex="2">
+                        <ComboBoxItem Content="9600"/>
+                        <ComboBoxItem Content="19200"/>
+                        <ComboBoxItem Content="115200"/>
+                    </ComboBox>
+                </StackPanel>
+            </UniformGrid>
+            <Button Classes="primary" Content="保存设置" HorizontalAlignment="Right"/>
+        </StackPanel>
+    </Border>
+</UserControl>
